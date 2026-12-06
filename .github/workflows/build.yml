@@ -82,6 +82,9 @@ jobs:
         if: matrix.os == 'windows-latest'
         run: "nuget install Microsoft.Windows.SDK.BuildTools -Version 10.0.26100.1742 -x ; nuget install Microsoft.Trusted.Signing.Client -Version 1.0.60 -x"
         shell: pwsh
+      - name: Install Linux dependencies
+        if: matrix.os == 'ubuntu-latest'
+        run: sudo apt-get update && sudo apt-get install -y squashfs-tools
       - name: Install
         run: npm ci
       - name: Make
@@ -106,6 +109,7 @@ jobs:
         with:
           draft: true
           files: |
+            out/**/*.AppImage
             out/**/*.deb
             out/**/*.dmg
             out/**/*setup*.exe
