@@ -246,6 +246,15 @@ const config: ForgeConfig = {
     new MakerZIP({}, ["darwin", "win32"]),
     new MakerRpm({}),
     new MakerDeb({}),
+    {
+      name: "@reforged/maker-appimage",
+      config: {
+        options: {
+          bin: "Clippy",
+          icon: path.resolve(__dirname, "assets/icon.png"),
+        },
+      },
+    },
   ],
   plugins: [
     new VitePlugin({
@@ -486,7 +495,9 @@ function getArch() {
   // If we're running in CI, we want to use the arch passed in
   // If someone is passing in a flag, we want to use that, too
   if (process.env.CI || process.argv.some((s) => s.includes("arch"))) {
-    return process.argv.some((s) => s.includes("--arch=arm64")) ? "arm64" : "x64";
+    return process.argv.some((s) => s.includes("--arch=arm64"))
+      ? "arm64"
+      : "x64";
   }
 
   return process.arch;
